@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MainController;
+use App\Http\Controllers\ArticleController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [MainController::class, 'index']);
@@ -10,7 +11,7 @@ Route::get('/signin', [AuthController::class, 'create']);
 Route::post('/signin', [AuthController::class, 'registration']);
 
 Route::get('/about', function () {
-    return view('about');
+    return view('pages.about');
 });
 
 Route::get('/contacts', function () {
@@ -21,5 +22,7 @@ Route::get('/contacts', function () {
         'График работы' => '24/7',
     ];
 
-    return view('contacts', ['contacts' => $contactsData]);
+    return view('pages.contacts', ['contacts' => $contactsData]);
 });
+
+Route::get('/articles', [ArticleController::class, 'index']);
