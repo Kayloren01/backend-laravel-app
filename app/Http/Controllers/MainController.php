@@ -10,11 +10,11 @@ class MainController extends Controller
         $json_string = file_get_contents($path);
         $data = json_decode($json_string, true);
 
-        return view('welcome', ['data' => $data]);
+        return view('pages.welcome', ['data' => $data]);
     }
 
     public function show_image($image_name)
     {
-        return view('galery', ['image_name' => $image_name]);
+        return view('pages.gallery', ['image_name' => $image_name]);
     }
 }

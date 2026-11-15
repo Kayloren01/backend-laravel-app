@@ -8,7 +8,7 @@ class AuthController extends Controller
 {
     public function create()
     {
-        return view('signin');
+        return view('auth.signin');
     }
 
     public function registration(Request $request)
