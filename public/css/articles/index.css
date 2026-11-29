@@ -1,0 +1,18 @@
+li{
+    list-style: none;
+}
+nav[role="navigation"] div:first-child{
+    gap:50px;
+}
+nav[role="navigation"] div{
+    display: flex;
+    justify-content: center;
+}
+nav[role="navigation"] svg {
+    display: none;
+}
+/* Скрыть номера страниц */
+nav[role="navigation"] span[aria-current="page"],
+nav[role="navigation"] a:not([rel="prev"]):not([rel="next"]) {
+    display: none;
+}
