@@ -2,21 +2,15 @@
 
 @section ('title', 'Форма регистрации')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/auth/signin.css') }}">
+@endpush
+
 @section ('content')
     <form
         action="/signin"
         method="POST"
-        style="
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-width: 200px;
-            background-color: whitesmoke;
-            border-radius: 15px;
-            color: rgb(0, 0, 0);
-            margin: 0 auto;
-            padding: 20px;
-        "
+        class="reg_form"
     >
         @csrf
         <label for="name">Имя</label>
