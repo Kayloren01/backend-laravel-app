@@ -2,16 +2,18 @@
 
 @section ('title', 'Статьи')
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('css/articles/index.css') }}">
+@push ('styles')
+    <link rel="stylesheet" href="{{ asset('css/articles/index.css') }}" />
 @endpush
 
 @section ('content')
-    <h1>Статьи:</h1>
+    <div class="flexbox">
+        <h1>Статьи:</h1>
+        <a href="{{ route('articles.create') }}"> Создать новость </a>
+    </div>
     <ol>
         @foreach ($articles as $article)
             <li>
-                
                 <h2>{{ $article->id }}. {{ $article->title }}</h2>
                 <p>{{ $article->content }}</p>
             </li>
