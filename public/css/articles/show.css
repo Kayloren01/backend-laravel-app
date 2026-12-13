@@ -1,0 +1,16 @@
+.article_content{
+    margin: 20px 0 30px 0;
+}
+
+.navigation{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flexbox{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+

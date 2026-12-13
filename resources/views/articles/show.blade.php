@@ -15,14 +15,18 @@
         </time>
     @endif
 
-    <div>{{ $article->content  }}</div>
+    <div class="article_content">{{ $article->content  }}</div>
 
-    <a href="{{ route('articles.index') }}">← Назад к списку</a>
-    <a href="{{ route('articles.edit', $article) }}">Редактировать</a>
+    <div class="navigation"> 
+    <a href="{{ route('articles.index') }}">Назад к списку</a>
+    <div class="flexbox">
+    <a href="{{ route('articles.edit', $article) }}" class="edit_link">Редактировать</a>
 
     <form action="{{ route('articles.destroy', $article) }}" method="POST">
         @csrf
         @method ('DELETE')
         <button type="submit">Удалить</button>
     </form>
+</div>
+</div>
 @endsection
