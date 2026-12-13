@@ -14,13 +14,21 @@
     <ol>
         @foreach ($articles as $article)
             <li>
-                <h2>{{ $article->id }}. {{ $article->title }}</h2>
+                <h2>{{ $articles->firstItem() + $loop->index }}. {{ $article->title }}</h2>
                 <p>{{ $article->content }}</p>
                 <a
                     href="{{ route('articles.edit', ['article' => $article->id]) }}"
                 >
                     Редактировать
                 </a>
+                <form
+                    action="{{ route('articles.destroy', ['article' => $article->id]) }}"
+                    method="POST"
+                >
+                    @csrf
+                    @method ('DELETE')
+                    <button type="submit">Удалить</button>
+                </form>
             </li>
         @endforeach
     </ol>
