@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class ArticleController extends Controller
 {
@@ -26,13 +25,15 @@ class ArticleController extends Controller
             'title' => 'required|string|max:255',
             'content' => 'required|string',
         ]);
-        $data['slug'] = Str::slug($data['title']);
         Article::create($data);
 
         return redirect()->route('articles.index');
     }
 
-    public function show() {}
+    public function show(Article $article)
+    {
+        return view('articles.show', ['article' => $article]);
+    }
 
     public function edit(Article $article)
     {
