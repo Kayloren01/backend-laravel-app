@@ -34,9 +34,22 @@ class ArticleController extends Controller
 
     public function show() {}
 
-    public function edit() {}
+    public function edit(Article $article)
+    {
+        return view('articles.edit', ['article' => $article]);
+    }
 
-    public function update() {}
+    public function update(Request $request, Article $article)
+    {
+        $data = $request->validate([
+            'title' => 'required|string|max:255',
+            'content' => 'required|string',
+        ]);
+
+        $article->update($data);
+
+        return redirect()->route('articles.index');
+    }
 
     public function destroy() {}
 }

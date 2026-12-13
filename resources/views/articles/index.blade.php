@@ -16,6 +16,11 @@
             <li>
                 <h2>{{ $article->id }}. {{ $article->title }}</h2>
                 <p>{{ $article->content }}</p>
+                <a
+                    href="{{ route('articles.edit', ['article' => $article->id]) }}"
+                >
+                    Редактировать
+                </a>
             </li>
         @endforeach
     </ol>
