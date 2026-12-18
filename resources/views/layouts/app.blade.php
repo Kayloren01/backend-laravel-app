@@ -4,10 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@yield ('title', 'Laravel APP')</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}" />
+
+    @stack ('styles')
 </head>
 <body>
-    <header style="margin-bottom: 50px">
-        <nav style="display: flex; justify-content: center; gap: 10px">
+    <header>
+        <nav>
             <a href="/">Главная</a>
             <a href="/about">О нас</a>
             <a href="/contacts">Контакты</a>
@@ -18,8 +21,8 @@
     <main>
         @yield ('content')
     </main>
-    <footer style="margin-top: 50px">
-        <h2 style="text-align: center">Якунин Егор Андреевич 251-321</h2>
+    <footer>
+        <h2>Якунин Егор Андреевич 251-321</h2>
     </footer>
 </body>
 </html>

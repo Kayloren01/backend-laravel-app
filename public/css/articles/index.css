@@ -1,0 +1,47 @@
+.flexbox{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.flexbox a{
+    text-decoration:none;
+    color: inherit;
+    padding: 10px;
+    background-color: whitesmoke;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+.flexbox a:hover{
+    background-color: rgb(195, 193, 193);
+}
+li{
+    list-style: none;
+}
+li h2,
+li p{
+    overflow-wrap: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+li h2{
+    max-width: 600px;
+    white-space: nowrap;
+}
+li p{
+    max-width: 800px;
+}
+nav[role="navigation"] > div:first-child{
+    gap:50px;
+}
+nav[role="navigation"] > :not(div:first-child){
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column-reverse;
+}
+nav[role="navigation"] div{
+    display: flex;
+    justify-content: center;
+}
+nav[role="navigation"] svg {
+    display: none;
+}

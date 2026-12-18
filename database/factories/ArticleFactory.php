@@ -4,7 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Article;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Str;
+
 /**
  * @extends Factory<Article>
  */
@@ -18,9 +18,9 @@ class ArticleFactory extends Factory
     public function definition(): array
     {
         $title = $this->faker->sentence();
+
         return [
             'title' => $title,
-            'slug' => Str::slug($title),
             'content' => $this->faker->paragraphs(3, true),
         ];
     }

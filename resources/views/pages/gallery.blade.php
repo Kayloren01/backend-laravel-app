@@ -2,9 +2,10 @@
 
 @section ('title', 'Галерея')
 
+@push ('styles')
+    <link rel="stylesheet" href="{{ asset('css/pages/gallery.css') }}" />
+@endpush
+
 @section ('content')
-    <img
-        style="display: block; margin: 0 auto; width: 800px"
-        src="{{  asset("images/" . $image_name) }}"
-    />
+    <img class="full_image" src="{{  asset("images/" . $image_name) }}" />
 @endsection
