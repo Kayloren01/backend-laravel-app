@@ -62,3 +62,9 @@ Route::middleware('auth')->group(function () {
     Route::put('comments/{comment}', [CommentController::class, 'update'])->name('comments.update');
     Route::delete('comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 });
+
+Route::middleware(['auth', 'can:moderate-comments'])->group(function () {
+    Route::get('comments/moderation', [CommentController::class, 'moderation'])->name('comments.moderation');
+    Route::patch('comments/{comment}/approve', [CommentController::class, 'approve'])->name('comments.approve');
+    Route::patch('comments/{comment}/reject', [CommentController::class, 'reject'])->name('comments.reject');
+});

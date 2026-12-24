@@ -19,6 +19,9 @@
                 @can('create', \App\Models\Article::class)
                     <a href="{{ route('articles.create') }}">Создать новость</a>
                 @endcan
+                @can('moderate-comments')
+                    <a href="{{ route('comments.moderation') }}">Модерация комментариев</a>
+                @endcan
             @endauth
             @auth
                 <form method="POST" action="{{ route('logout') }}" style="display: inline;">

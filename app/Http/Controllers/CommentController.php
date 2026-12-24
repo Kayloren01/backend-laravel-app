@@ -21,9 +21,40 @@ class CommentController extends Controller
         $article->comments()->create([
             'user_id' => $request->user()->id,
             'content' => $validated['content'],
+            'moderation_status' => Comment::STATUS_PENDING,
         ]);
 
-        return back()->with('status', 'Комментарий добавлен.');
+        return back()->with('status', 'Комментарий отправлен на модерацию.');
+    }
+
+    public function moderation(): View
+    {
+        $this->authorize('moderate-comments');
+
+        $comments = Comment::with(['author', 'article'])
+            ->where('moderation_status', Comment::STATUS_PENDING)
+            ->latest()
+            ->get();
+
+        return view('comments.moderation', ['comments' => $comments]);
+    }
+
+    public function approve(Comment $comment): RedirectResponse
+    {
+        $this->authorize('moderate-comments');
+
+        $comment->update(['moderation_status' => Comment::STATUS_APPROVED]);
+
+        return back()->with('status', 'Комментарий принят.');
+    }
+
+    public function reject(Comment $comment): RedirectResponse
+    {
+        $this->authorize('moderate-comments');
+
+        $comment->update(['moderation_status' => Comment::STATUS_REJECTED]);
+
+        return back()->with('status', 'Комментарий отклонен.');
     }
 
     public function edit(Comment $comment): View
