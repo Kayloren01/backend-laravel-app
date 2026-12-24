@@ -1,0 +1,23 @@
+.comment-edit-title {
+    text-align: center;
+}
+
+.comment-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: whitesmoke;
+    border-radius: 15px;
+}
+
+.comment-edit-form textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.comment-edit-form .error {
+    color: red;
+}
