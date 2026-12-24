@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\Comment;
 use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 
 class CommentPolicy
 {
@@ -14,11 +15,11 @@ class CommentPolicy
 
     public function update(User $user, Comment $comment): bool
     {
-        return false;
+        return Gate::allows('edit-comment', $comment);
     }
 
     public function delete(User $user, Comment $comment): bool
     {
-        return false;
+        return Gate::allows('delete-comment', $comment);
     }
 }
