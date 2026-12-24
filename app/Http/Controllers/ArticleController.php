@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewArticleNotification;
 use App\Models\Article;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class ArticleController extends Controller
 {
@@ -29,7 +31,13 @@ class ArticleController extends Controller
             'title' => 'required|string|max:255',
             'content' => 'required|string',
         ]);
-        Article::create($data);
+        $article = Article::create($data);
+
+        $notificationEmail = config('mail.article_notification_recipient');
+
+        if ($notificationEmail) {
+            Mail::to($notificationEmail)->send(new NewArticleNotification($article));
+        }
 
         return redirect()->route('articles.index');
     }
