@@ -7,6 +7,10 @@
 @endpush
 
 @section ('content')
+    @if (session('status'))
+        <p class="status-message">{{ session('status') }}</p>
+    @endif
+
     <h1>{{ $article->title }}</h1>
 
     @if ($article->created_at)
@@ -36,7 +40,7 @@
 
     <section class="comments">
         <h2>Комментарии</h2>
-        @foreach ($article->comments()->with('author')->latest()->get() as $comment)
+        @foreach ($article->comments()->with('author')->where('moderation_status', \App\Models\Comment::STATUS_APPROVED)->latest()->get() as $comment)
             <article class="comment">
                 <strong>{{ $comment->author->name }}</strong>
                 <p class="comment-text">{{ $comment->content }}</p>
