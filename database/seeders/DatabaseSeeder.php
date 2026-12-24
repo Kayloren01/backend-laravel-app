@@ -15,6 +15,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        Article::factory(20)->create();
+        $this->call([
+            RoleSeeder::class,
+            ModeratorSeeder::class,
+        ]);
+
     }
 }
