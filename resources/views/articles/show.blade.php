@@ -36,9 +36,9 @@
 
     <section class="comments">
         <h2>Комментарии</h2>
-        @foreach ($article->comments()->with('user')->latest()->get() as $comment)
+        @foreach ($article->comments()->with('author')->latest()->get() as $comment)
             <article class="comment">
-                <strong>{{ $comment->user->name }}</strong>
+                <strong>{{ $comment->author->name }}</strong>
                 <p class="comment-text">{{ $comment->content }}</p>
                 @canany(['update', 'delete'], $comment)
                     <div class="comment-actions">
