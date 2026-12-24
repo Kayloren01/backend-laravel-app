@@ -11,7 +11,12 @@ class Comment extends Model
         'article_id',
         'user_id',
         'content',
+        'moderation_status',
     ];
+
+    public const STATUS_PENDING = 'pending';
+    public const STATUS_APPROVED = 'approved';
+    public const STATUS_REJECTED = 'rejected';
 
     public function article(): BelongsTo
     {

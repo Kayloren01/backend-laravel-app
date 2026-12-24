@@ -42,5 +42,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('delete-comment', function ($user, Comment $comment) {
             return $user->isReader() && $user->id === $comment->user_id;
         });
+
+        Gate::define('moderate-comments', function ($user) {
+            return $user->isModerator();
+        });
     }
 }
