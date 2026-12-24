@@ -7,9 +7,9 @@
 @endpush
 
 @section ('content')
-    <h2>Создание статьи</h2>
+    <h2 class="article-create-title">Создание статьи</h2>
 
-    <form action="{{ route('articles.store') }}" method="POST">
+    <form class="article-create-form" action="{{ route('articles.store') }}" method="POST">
         @csrf
 
         <label for="title">Заголовок</label>

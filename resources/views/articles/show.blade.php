@@ -19,19 +19,58 @@
 
     <div class="navigation">
         <a href="{{ route('articles.index') }}">Назад к списку</a>
-        <div class="flexbox">
-            <a href="{{ route('articles.edit', $article) }}" class="edit_link"
-                >Редактировать</a
-            >
+        @can('update', $article)
+            <div class="flexbox">
+                <a href="{{ route('articles.edit', $article) }}" class="edit_link">Редактировать</a>
 
-            <form
-                action="{{ route('articles.destroy', $article) }}"
-                method="POST"
-            >
-                @csrf
-                @method ('DELETE')
-                <button type="submit">Удалить</button>
-            </form>
-        </div>
+                @can('delete', $article)
+                    <form action="{{ route('articles.destroy', $article) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Удалить</button>
+                    </form>
+                @endcan
+            </div>
+        @endcan
     </div>
+
+    <section class="comments">
+        <h2>Комментарии</h2>
+        @foreach ($article->comments()->with('user')->latest()->get() as $comment)
+            <article class="comment">
+                <strong>{{ $comment->user->name }}</strong>
+                <p class="comment-text">{{ $comment->content }}</p>
+                @canany(['update', 'delete'], $comment)
+                    <div class="comment-actions">
+                        @can('update', $comment)
+                            <a href="{{ route('comments.edit', $comment) }}">Редактировать</a>
+                        @endcan
+                        @can('delete', $comment)
+                            <form action="{{ route('comments.destroy', $comment) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Удалить</button>
+                            </form>
+                        @endcan
+                    </div>
+                @endcanany
+            </article>
+        @endforeach
+
+        @auth
+            @can('create', \App\Models\Comment::class)
+                <form class="comment-form" action="{{ route('comments.store', $article) }}" method="POST">
+                    @csrf
+                    <label for="comment-content">Комментарий</label>
+                    <textarea id="comment-content" name="content" required maxlength="2000">{{ old('content') }}</textarea>
+                    @error('content')
+                        <div>{{ $message }}</div>
+                    @enderror
+                    <button type="submit">Добавить комментарий</button>
+                </form>
+            @endcan
+        @else
+            <p><a href="{{ route('login') }}">Войдите</a>, чтобы оставить комментарий.</p>
+        @endauth
+    </section>
 @endsection

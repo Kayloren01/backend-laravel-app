@@ -9,7 +9,9 @@
 @section ('content')
     <div class="flexbox">
         <h1>Статьи:</h1>
-        <a href="{{ route('articles.create') }}"> Создать новость </a>
+        @can('create', \App\Models\Article::class)
+            <a href="{{ route('articles.create') }}"> Создать новость </a>
+        @endcan
     </div>
     <ol>
         @foreach ($articles as $article)

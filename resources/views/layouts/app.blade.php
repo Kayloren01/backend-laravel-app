@@ -16,6 +16,11 @@
             <a href="/contacts">Контакты</a>
             <a href="/articles">Статьи</a>
             @auth
+                @can('create', \App\Models\Article::class)
+                    <a href="{{ route('articles.create') }}">Создать новость</a>
+                @endcan
+            @endauth
+            @auth
                 <form method="POST" action="{{ route('logout') }}" style="display: inline;">
                     @csrf
                     <button type="submit">Выйти</button>
