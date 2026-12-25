@@ -9,3 +9,21 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 }
+
+header {
+    margin-bottom: 50px;
+}
+
+header nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+footer {
+    margin-top: 50px;
+}
+
+footer h2 {
+    text-align: center;
+}
