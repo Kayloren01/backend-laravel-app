@@ -52,7 +52,9 @@ Route::delete('articles/{article}', [ArticleController::class, 'destroy'])
     ->middleware(['auth', 'can:delete,article'])
     ->name('articles.destroy');
 
-Route::get('articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
+Route::get('articles/{article}', [ArticleController::class, 'show'])
+    ->middleware('record.article.view')
+    ->name('articles.show');
 
 Route::post('articles/{article}/comments', [CommentController::class, 'store'])
     ->middleware('auth')
