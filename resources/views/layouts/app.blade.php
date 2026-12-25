@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@yield ('title', 'Laravel APP')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}" />
+    @vite(['resources/js/app.js'])
 
     @stack ('styles')
 </head>
@@ -35,6 +36,7 @@
         </nav>
     </header>
     <main>
+        <div id="app"></div>
         @yield ('content')
     </main>
     <footer>
