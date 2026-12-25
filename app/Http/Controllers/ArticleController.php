@@ -5,17 +5,30 @@ namespace App\Http\Controllers;
 use App\Events\NewArticleEvent;
 use App\Jobs\VeryLongJob;
 use App\Models\Article;
+use App\Models\Comment;
 use App\Models\User;
 use App\Notifications\NewArticleNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Notification;
 
 class ArticleController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $articles = Article::paginate(5);
+        $page = max(1, (int) $request->query('page', 1));
+        $cacheKey = "articles.index.page.{$page}";
+
+        $cachedKeys = Cache::get('articles.index.keys', []);
+        if (! in_array($cacheKey, $cachedKeys, true)) {
+            $cachedKeys[] = $cacheKey;
+            Cache::forever('articles.index.keys', $cachedKeys);
+        }
+
+        $articles = Cache::remember($cacheKey, 600, function () use ($page) {
+            return Article::paginate(5, ['*'], 'page', $page);
+        });
 
         return view('articles.index', ['articles' => $articles]);
     }
@@ -40,6 +53,11 @@ class ArticleController extends Controller
         NewArticleEvent::dispatch($article);
         VeryLongJob::dispatch($article);
 
+        foreach (Cache::get('articles.index.keys', []) as $cacheKey) {
+            Cache::forget($cacheKey);
+        }
+        Cache::forget('articles.index.keys');
+
         $readers = User::whereHas('role', function ($query) {
             $query->where('slug', 'reader');
         })
@@ -61,7 +79,24 @@ class ArticleController extends Controller
             }
         }
 
-        return view('articles.show', ['article' => $article]);
+        $cachedArticle = Cache::rememberForever("articles.show.{$article->id}", function () use ($article) {
+            $cachedArticle = Article::findOrFail($article->id);
+            $comments = $cachedArticle->comments()
+                ->with('author')
+                ->where('moderation_status', Comment::STATUS_APPROVED)
+                ->latest()
+                ->get();
+
+            return [
+                'article' => $cachedArticle,
+                'comments' => $comments,
+            ];
+        });
+
+        return view('articles.show', [
+            'article' => $cachedArticle['article'],
+            'comments' => $cachedArticle['comments'],
+        ]);
     }
 
     public function edit(Article $article)
@@ -81,6 +116,7 @@ class ArticleController extends Controller
         ]);
 
         $article->update($data);
+        Cache::flush();
 
         return redirect()->route('articles.index');
     }
@@ -90,6 +126,7 @@ class ArticleController extends Controller
         $this->authorize('delete', $article);
 
         $article->delete();
+        Cache::flush();
 
         return redirect()->route('articles.index');
     }

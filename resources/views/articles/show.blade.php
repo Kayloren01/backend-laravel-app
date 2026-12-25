@@ -40,7 +40,7 @@
 
     <section class="comments">
         <h2>Комментарии</h2>
-        @foreach ($article->comments()->with('author')->where('moderation_status', \App\Models\Comment::STATUS_APPROVED)->latest()->get() as $comment)
+        @foreach ($comments as $comment)
             <article class="comment">
                 <strong>{{ $comment->author->name }}</strong>
                 <p class="comment-text">{{ $comment->content }}</p>
