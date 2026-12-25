@@ -25,6 +25,18 @@
                 @endcan
             @endauth
             @auth
+                <details>
+                    <summary>Уведомления ({{ auth()->user()->unreadNotifications()->count() }})</summary>
+                    @forelse (auth()->user()->unreadNotifications as $notification)
+                        @if (isset($notification->data['article_id']))
+                            <a href="{{ route('articles.show', $notification->data['article_id']) }}">
+                                {{ $notification->data['title'] ?? 'Новая статья' }}
+                            </a>
+                        @endif
+                    @empty
+                        <span>Нет непрочитанных уведомлений</span>
+                    @endforelse
+                </details>
                 <form method="POST" action="{{ route('logout') }}" style="display: inline;">
                     @csrf
                     <button type="submit">Выйти</button>
