@@ -17,7 +17,7 @@
         @foreach ($articles as $article)
             <li>
                 <h2>
-                    {{ $articles->firstItem() + $loop->index }}.
+                    {{ $loop->iteration }}.
                     <a href="{{ route('articles.show', $article) }}">
                         {{ $article->title }}
                     </a>
@@ -27,5 +27,4 @@
             </li>
         @endforeach
     </ol>
-    {{ $articles->links() }}
 @endsection

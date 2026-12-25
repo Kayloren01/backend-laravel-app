@@ -15,19 +15,10 @@ use Illuminate\Support\Facades\Notification;
 
 class ArticleController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $page = max(1, (int) $request->query('page', 1));
-        $cacheKey = "articles.index.page.{$page}";
-
-        $cachedKeys = Cache::get('articles.index.keys', []);
-        if (! in_array($cacheKey, $cachedKeys, true)) {
-            $cachedKeys[] = $cacheKey;
-            Cache::forever('articles.index.keys', $cachedKeys);
-        }
-
-        $articles = Cache::remember($cacheKey, 600, function () use ($page) {
-            return Article::paginate(5, ['*'], 'page', $page);
+        $articles = Cache::remember('articles.index', 600, function () {
+            return Article::all();
         });
 
         return view('articles.index', ['articles' => $articles]);
@@ -53,10 +44,7 @@ class ArticleController extends Controller
         NewArticleEvent::dispatch($article);
         VeryLongJob::dispatch($article);
 
-        foreach (Cache::get('articles.index.keys', []) as $cacheKey) {
-            Cache::forget($cacheKey);
-        }
-        Cache::forget('articles.index.keys');
+        Cache::forget('articles.index');
 
         $readers = User::whereHas('role', function ($query) {
             $query->where('slug', 'reader');
