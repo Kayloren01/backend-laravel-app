@@ -5,7 +5,11 @@ namespace App\Http\Controllers;
 use App\Events\NewArticleEvent;
 use App\Jobs\VeryLongJob;
 use App\Models\Article;
+use App\Models\User;
+use App\Notifications\NewArticleNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 
 class ArticleController extends Controller
 {
@@ -36,11 +40,27 @@ class ArticleController extends Controller
         NewArticleEvent::dispatch($article);
         VeryLongJob::dispatch($article);
 
+        $readers = User::whereHas('role', function ($query) {
+            $query->where('slug', 'reader');
+        })
+            ->when(Auth::id(), fn ($query, $authenticatedUserId) => $query->whereKeyNot($authenticatedUserId))
+            ->get();
+
+        Notification::send($readers, new NewArticleNotification($article));
+
         return redirect()->route('articles.index');
     }
 
     public function show(Article $article)
     {
+        if (Auth::check()) {
+            foreach (Auth::user()->unreadNotifications as $notification) {
+                if (($notification->data['article_id'] ?? null) == $article->id) {
+                    $notification->markAsRead();
+                }
+            }
+        }
+
         return view('articles.show', ['article' => $article]);
     }
 
