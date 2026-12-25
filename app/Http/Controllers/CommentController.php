@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\Comment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class CommentController extends Controller
@@ -23,6 +24,7 @@ class CommentController extends Controller
             'content' => $validated['content'],
             'moderation_status' => Comment::STATUS_PENDING,
         ]);
+        Cache::forget("articles.show.{$article->id}");
 
         return back()->with('status', 'Комментарий отправлен на модерацию.');
     }
@@ -44,6 +46,7 @@ class CommentController extends Controller
         $this->authorize('moderate-comments');
 
         $comment->update(['moderation_status' => Comment::STATUS_APPROVED]);
+        Cache::forget("articles.show.{$comment->article_id}");
 
         return back()->with('status', 'Комментарий принят.');
     }
@@ -53,6 +56,7 @@ class CommentController extends Controller
         $this->authorize('moderate-comments');
 
         $comment->update(['moderation_status' => Comment::STATUS_REJECTED]);
+        Cache::forget("articles.show.{$comment->article_id}");
 
         return back()->with('status', 'Комментарий отклонен.');
     }
@@ -73,6 +77,7 @@ class CommentController extends Controller
         ]);
 
         $comment->update($validated);
+        Cache::forget("articles.show.{$comment->article_id}");
 
         return redirect()
             ->route('articles.show', $comment->article)
@@ -85,6 +90,7 @@ class CommentController extends Controller
 
         $article = $comment->article;
         $comment->delete();
+        Cache::forget("articles.show.{$article->id}");
 
         return redirect()
             ->route('articles.show', $article)
